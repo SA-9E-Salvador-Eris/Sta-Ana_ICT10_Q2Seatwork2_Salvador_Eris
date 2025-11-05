@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skills Test</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://pyscript.net/releases/2024.1.1/core.css">
+    <script type="module" src="https://pyscript.net/releases/2024.1.1/core.js"></script>
+    <style>
+        :root {
+            --maroon-dark: 	#782733;
+            --maroon-medium: #6e261d;
+            --maroon-light: #a64b4b;
+            --maroon-very-light: #FBF2E3;
+            --gold-accent: #f4eda9;
+        }
+        body {
+            background-color: var(--maroon-very-light);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .container {
+            max-width: 600px;
+            margin-top: 30px;
+            margin-bottom: 50px;
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(128, 0, 0, 0.1);
+        }
+        h1 {
+            color: var(--maroon-dark);
+            text-align: center;
+            margin-bottom: 30px;
+            font-weight: bold;
+            font-family: serif;
+        }
+        h2 {
+            color: var(--maroon-medium);
+            margin-top: 20px;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+            font-family: serif;
+        }
+        .form-control {
+            margin-bottom: 15px;
+            border: 1px solid var(--maroon-medium);
+        }
+        .form-control:focus {
+            border-color: var(--maroon-dark);
+            box-shadow: 0 0 0 0.25rem rgba(128, 0, 0, 0.25);
+        }
+        .btn-primary {
+            background-color: var(--maroon-dark);
+            border-color: var(--maroon-dark);
+            width: 100%;
+            padding: 10px;
+            margin-top: 20px;
+            font-weight: bold;
+        }
+        .btn-primary:hover {
+            background-color: var(--maroon-medium);
+            border-color: var(--maroon-medium);
+        }
+        #student_info {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--maroon-dark);
+            margin-top: 30px;
+            padding: 15px;
+            background-color: var(--maroon-very-light);
+            border-left: 5px solid var(--maroon-dark);
+            border-radius: 5px;
+        }
+        #summary {
+            background-color: white;
+            padding: 15px;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+            font-family: serif;
+        }
+        #output {
+            font-size: 1.3rem;
+            color: var(--maroon-dark);
+            font-weight: bold;
+            text-align: center;
+            margin-top: 20px;
+            padding: 15px;
+            background-color: rgba(255, 215, 0, 0.2);
+            border-radius: 5px;
+        }
+        .input-group-text {
+            background-color: var(--maroon-dark);
+            color: white;
+            border: 1px solid var(--maroon-dark);
+            min-width: 80px; 
+            font-family: serif;
+        }
+        .grades-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        .grade-input-group {
+            margin-bottom: 15px;
+        }
+        #horse {
+            border-radius: 50%;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Student Grade Calculator</h1>
+        <div id="horse"><img src="https://preview.redd.it/1yg9uupssk0a1.png?width=640&crop=smart&auto=webp&s=6084ff0b44a809b56e61e0540c4c04bca3207a09" style="width:20%; display:block; margin-left:auto; margin-right:auto; border-radius: 70%;" alt="St. Malisson's University Logo"></div>
+        <h2 style="text-align:center">St. Malisson's University of the Underperformed</h2>
+        
+        <div class="mb-3">
+            <div class="input-group">
+                <span class="input-group-text">First Name</span>
+                <input type="text" class="form-control" id="first_name" >
+            </div><br>
+            
+            <div class="input-group">
+                <span class="input-group-text">Last Name</span>
+                <input type="text" class="form-control" id="last_name" >
+            </div>
+        </div>
+
+        <h2>Enter your grades:</h2>
+        
+        <div class="grades-container">
+            <div class="grade-input-group">
+                <div class="input-group">
+                    <span class="input-group-text">Science</span>
+                    <input type="number" class="form-control" id="science" placeholder="Grade">
+                </div>
+            </div>
+            
+            <div class="grade-input-group">
+                <div class="input-group">
+                    <span class="input-group-text">Math</span>
+                    <input type="number" class="form-control" id="math" placeholder="Grade">
+                </div>
+            </div>
+            
+            <div class="grade-input-group">
+                <div class="input-group">
+                    <span class="input-group-text">English</span>
+                    <input type="number" class="form-control" id="english" placeholder="Grade">
+                </div>
+            </div>
+            
+            <div class="grade-input-group">
+                <div class="input-group">
+                    <span class="input-group-text">Filipino</span>
+                    <input type="number" class="form-control" id="filipino" placeholder="Grade">
+                </div>
+            </div>
+            
+            <div class="grade-input-group">
+                <div class="input-group">
+                    <span class="input-group-text">Social Studies</span>
+                    <input type="number" class="form-control" id="ss" placeholder="Grade">
+                </div>
+            </div>
+
+            <div class="grade-input-group">
+                <div class="input-group">
+                    <span class="input-group-text">ICT</span>
+                    <input type="number" class="form-control" id="ict" placeholder="Grade">
+                </div>
+            </div>
+            
+            <div class="grade-input-group">
+                <div class="input-group">
+                    <span class="input-group-text">PE</span>
+                    <input type="number" class="form-control" id="pe" placeholder="Grade">
+                </div>
+            </div>
+
+            <div class="grade-input-group">
+                <div class="input-group">
+                    <span class="input-group-text">ROTC</span>
+                    <input type="number" class="form-control" id="rotc" placeholder="Grade">
+                </div>
+            </div>
+
+            <div class="grade-input-group">
+                <div class="input-group">
+                    <span class="input-group-text">Arts</span>
+                    <input type="number" class="form-control" id="arts" placeholder="Grade">
+                </div>
+            </div>
+
+            <div class="grade-input-group">
+                <div class="input-group">
+                    <span class="input-group-text">Nirvana</span>
+                    <input type="number" class="form-control" id="nirvana" placeholder="Grade">
+                </div>
+            </div>
+
+            <div class="grade-input-group">
+                <div class="input-group">
+                    <span class="input-group-text">Literacy</span>
+                    <input type="number" class="form-control" id="literacy" placeholder="Grade">
+                </div>
+            </div>
+
+        </div>
+        
+        <button class="btn btn-primary" type="submit" py-click="general_weighted_average">Calculate GWA</button>
+        
+        <div id="student_info"></div>
+        <pre id="summary"></pre>
+        <div id="output"></div>
+    </div>
+
+    <!-- Bootstrap JS Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script type="py" src="main.py"></script>
+</body>
+</html>
